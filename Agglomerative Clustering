@@ -1,0 +1,14 @@
+# 6. On all shows, run Agglomerative Clustering
+agg_clustering = AgglomerativeClustering(n_clusters=K_CHOSEN, linkage="ward")
+agg_labels = agg_clustering.fit_predict(X)
+
+# Number hierarchical groups with by_size
+agg_labels_ordered = by_size(agg_labels)
+features_df['hierarchical_group'] = agg_labels_ordered
+
+# 7. Cross-tabulate K-Means groups (rows) against Hierarchical groups (columns)
+cross_tab = pd.crosstab(features_df['group'], features_df['hierarchical_group'], 
+                        rownames=['K-Means Groups'], colnames=['Hierarchical Groups'])
+
+print("=== Cross-tabulation Table ===")
+display(cross_tab)
