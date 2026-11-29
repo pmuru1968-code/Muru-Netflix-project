@@ -1,0 +1,7 @@
+ # Answer 4: Final Recommendation, Use Cases, and Group Limitations
+# These automated clusters offer clear business utility but come with strict limitations. For example, the team can use Group 2 (Children & Family Programs) to build a dedicated kids' portal. However, these groups cannot tell the team what the shows are about or which content is popular, as we lack viewership metrics.
+
+# Adding n_countries significantly altered the structural definitions of our groups. When clustering on 4 columns, the group sizes were [1080, 602, 536, 133, 57] compared to [1060, 603, 530, 149, 66] in the 5-feature setup. In our 5-feature setup, Group 4 specifically separated into 66 highly distinct, international co-productions.
+
+# The catalog's groups are quite fuzzy. This is evidenced by a smooth, corner-free elbow curve during model selection and the cross-tabulation table where 78 shows in K-Means Group 1 were reclassified into Hierarchical Group 0. These are mathematical approximations, not true categories, and should be treated as soft guides rather than hard labels.
+
