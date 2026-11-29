@@ -1,0 +1,12 @@
+import pandas as pd
+
+SEED = 42
+FEATURES = ["seasons", "release_year", "maturity", "n_genres", "n_countries"]
+level = {"TV-Y": 0, "TV-Y7": 0, "TV-Y7-FV": 0, "G": 0, "TV-G": 0,        # 0 = kids
+         "PG": 1, "TV-PG": 1,                                           # 1 = parental guidance
+         "PG-13": 2, "TV-14": 2,                                        # 2 = teens
+         "R": 3, "TV-MA": 3, "NC-17": 3, "UR": 3, "NR": 3}              # 3 = adults (not rated counts as adult)
+
+def by_size(labels):
+    order = pd.Series(labels).value_counts().index
+    return pd.Series(labels).map({old: new for new, old in enumerate(order)}).values
