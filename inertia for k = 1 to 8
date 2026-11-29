@@ -1,0 +1,11 @@
+# 1. Compute the elbow table: inertia for k = 1 to 8
+inertias = []
+k_values = list(range(1, 9))
+for k in k_values:
+    km = KMeans(n_clusters=k, n_init=10, random_state=SEED)
+    km.fit(X)
+    inertias.append(round(km.inertia_))
+
+elbow_df = pd.DataFrame({'k': k_values, 'Inertia': inertias})
+print("=== Elbow Table ===")
+display(elbow_df)
