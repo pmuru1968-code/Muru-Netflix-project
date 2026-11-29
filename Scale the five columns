@@ -1,0 +1,8 @@
+# 8. Scale the five columns with StandardScaler
+scaler = StandardScaler()
+X = scaler.fit_transform(features_df)
+
+# Verify scaling
+print("Scaled array X shape:", X.shape)
+print("Means after scaling (should be ~0):", np.round(X.mean(axis=0), 3))
+print("Stds after scaling (should be ~1):", np.round(X.std(axis=0), 3))
