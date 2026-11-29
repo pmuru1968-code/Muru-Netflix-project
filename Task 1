@@ -1,0 +1,46 @@
+import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+# 1. Read dataset (Assuming it's available in content directory as netflix_titles.csv)
+# Let's download the dataset if it's not already local, or read it directly
+try:
+    df = pd.read_csv('netflix_titles.csv')
+except FileNotFoundError:
+    # fallback to downloading a public copy of netflix_titles.csv if needed
+    url = 'https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2021/2021-04-20/netflix_titles.csv'
+    df = pd.read_csv(url)
+
+# 2. Keep TV Shows and reset index
+df_tv = df[df['type'] == 'TV Show'].copy().reset_index(drop=True)
+
+# 3. Build 'seasons'
+# Extract the integer from 'duration' (e.g. "1 Season" or "2 Seasons") and convert to float
+df_tv['seasons'] = df_tv['duration'].str.extract('(\d+)').astype(float)
+
+# 4. Build 'maturity'
+# Map 'rating' using the pre-defined 'level' dictionary
+df_tv['maturity'] = df_tv['rating'].map(level)
+# Drop shows with no age rating (which means maturity is NaN after mapping or rating was missing)
+df_tv = df_tv.dropna(subset=['maturity']).copy().reset_index(drop=True)
+# Ensure maturity is represented as integer or float
+df_tv['maturity'] = df_tv['maturity'].astype(float)
+
+# 5. Build 'n_genres'
+# commas in listed_in plus one
+df_tv['n_genres'] = df_tv['listed_in'].apply(lambda x: len(str(x).split(',')) if pd.notnull(x) else 1.0)
+
+# 6. Build 'n_countries'
+# commas in country plus one; a show with no country counts as 1
+def count_countries(country_str):
+    if pd.isnull(country_str) or str(country_str).strip() == '':
+        return 1.0
+    return float(len(str(country_str).split(',')))
+
+df_tv['n_countries'] = df_tv['country'].apply(count_countries)
+
+# Keep only the requested five features in our working dataframe
+features_df = df_tv[FEATURES].copy()
+
+print(f"Dataset filtered to TV Shows and cleaned. Total records: {len(features_df)}")
+display(features_df.head())
