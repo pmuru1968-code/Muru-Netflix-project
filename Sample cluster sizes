@@ -1,0 +1,4 @@
+# 5. Cut the sample tree into k groups
+sample_cluster_labels = fcluster(links, K_CHOSEN, criterion="maxclust")
+sample_cluster_sizes = pd.Series(sample_cluster_labels).value_counts().values
+print(f"Sample cluster sizes (largest first): {sample_cluster_sizes}")
