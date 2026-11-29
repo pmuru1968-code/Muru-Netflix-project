@@ -1,0 +1,4 @@
+# Answer 1.7 & 1.8
+# Which column is deciding the unscaled groups and why is that a problem? The release_year column has a much larger range and variance (values in the thousands with standard deviation of several years) compared to other features like seasons or n_genres (which mostly range between 1 and 5). Because K-Means uses Euclidean distance, features with larger scales dominate the distance calculation, meaning the unscaled clustering is almost entirely decided by release_year while ignoring other critical characteristics.
+
+# How scaling fixes it: StandardScaler transforms each feature so that they have a mean of 0 and a standard deviation of 1. This places all five variables on an equal footprint, ensuring that features like seasons, maturity, and n_countries contribute proportionally to the cluster assignments.
