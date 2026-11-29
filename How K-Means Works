@@ -1,0 +1,23 @@
+import matplotlib.pyplot as plt
+from scipy.cluster.hierarchy import linkage, dendrogram, fcluster
+from sklearn.cluster import AgglomerativeClustering
+
+# 1. Take a sample of 40 shows
+sample_indices = df_tv.sample(40, random_state=42).index
+X_sample = X[sample_indices]
+
+# 2. Build the tree with ward linkage
+links = linkage(X_sample, method="ward")
+
+# 3. Draw the dendrogram
+plt.figure(figsize=(12, 6))
+dendrogram(links, labels=sample_indices.values)
+plt.title("Dendrogram of 40 Sample TV Shows")
+plt.xlabel("Show Indices")
+plt.ylabel("Distance (Height)")
+plt.grid(axis='y', linestyle='--', alpha=0.5)
+plt.show()
+
+# 4. Record the height of the last join
+last_join_height = links[-1, 2]
+print(f"Height of the last join: {last_join_height:.3f}")
