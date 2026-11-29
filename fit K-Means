@@ -1,0 +1,25 @@
+# 2. Choose k = 5, fit K-Means, and order group numbers by size
+# We choose k = 5 because it captures distinct, interpretable segments (e.g. multi-season, kids, single-country adult/teen) without over-splitting.
+K_CHOSEN = 5
+k_means_scaled = KMeans(n_clusters=K_CHOSEN, n_init=10, random_state=SEED)
+scaled_labels = k_means_scaled.fit_predict(X)
+
+# Order using by_size function (largest group gets label 0, etc.)
+scaled_labels_ordered = by_size(scaled_labels)
+features_df['group'] = scaled_labels_ordered
+df_tv['group'] = scaled_labels_ordered
+
+# 3. Build the profile table: feature averages per group (1 decimal place) and group counts
+profile_df = features_df.groupby('group')[FEATURES].mean()
+profile_df['shows'] = features_df.groupby('group').size()
+
+# 4. Compute the share (%) of shows whose listed_in contains "Kids' TV"
+df_tv['is_kids_tv'] = df_tv['listed_in'].str.contains("Kids' TV", na=False)
+kids_share = df_tv.groupby('group')['is_kids_tv'].mean() * 100
+profile_df["Kids' TV (%)"] = kids_share
+
+# Round to 1 decimal place
+profile_df = profile_df.round(1)
+
+print(f"=== Profile Table (k={K_CHOSEN}) ===")
+display(profile_df)
