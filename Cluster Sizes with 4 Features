@@ -1,0 +1,23 @@
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+import pandas as pd
+
+# 1. Select the 4 columns (without n_countries)
+features_4_df = features_df[["seasons", "release_year", "maturity", "n_genres"]].copy()
+
+# 2. Scale the 4 columns
+scaler_4 = StandardScaler()
+X_4 = scaler_4.fit_transform(features_4_df)
+
+# 3. Run K-Means with the chosen k=5
+km_4 = KMeans(n_clusters=K_CHOSEN, n_init=10, random_state=SEED)
+labels_4 = km_4.fit_predict(X_4)
+
+# 4. Rearrange label numbers by group size
+labels_4_ordered = by_size(labels_4)
+sizes_4 = pd.Series(labels_4_ordered).value_counts().sort_index()
+
+print("=== Cluster Sizes with 4 Features ===")
+display(sizes_4)
+print("\n=== Cluster Sizes with 5 Features (Original) ===")
+display(features_df['group'].value_counts().sort_index())
